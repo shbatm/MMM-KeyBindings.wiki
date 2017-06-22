@@ -1,7 +1,7 @@
 The MMM-KeyBindings Module must be integrated into other modules in order for it to be useful.  See information below on how to receive key press events in your module.
 
 ### Detailed Reference
-Refer to [**`handleKeys.js`**](handleKeys.js) for source code and documentation for receiving and handling key press events in your module.
+Refer to [`handleKeys.js`](https://github.com/shbatm/MMM-KeyBindings/blob/master/handleKeys.js) for source code and documentation for receiving and handling key press events in your module.
 
 ### Receiving Key Presses
 When a key is pressed, this module will send a module notification on with the following properties (if the key is not a special key, handled by this module):
