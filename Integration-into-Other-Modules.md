@@ -35,43 +35,9 @@ A module can request focus or a "Mode" change one of two ways:
 
 All subsequent key presses will be sent with the new mode. Make sure to release the focus when done by sending a mode change of "DEFAULT" back.
 
-### Example Implementation from [MMM-Carousel (shbatm fork)](https://github.com/shbatm/MMM-Carousel)
-
-The example below allows for the arrow keys to move back and forth on the Carousel's slides.  It also will jump to the first slide on the `Home` key.
-
-#### In Config
-```js
-// MMM-KeyBindings mapping.
-keyBindingsMode: "DEFAULT",
-keyBindings: { NextSlide: "ArrowRight", PrevSlide: "ArrowLeft", Slide0: "Home" }
+#### External Mode Interrupt Keys
+Three of the special keys can be assigned to change the mode in combination with the `extInterruptModes` parameter.  For example, if you wanted the "KEY_MENU" key to always open a menu in another module and give that module focus, you could set:
 ```
-
-#### Setup Function (Called from `start:`)
-```js
-/* Setup Key Bindings for the MMM-KeyBindings module */
-setupKeyBindings: function () {
-    this.currentKeyPressMode = this.config.keyBindingsMode;
-    this.instance = (["127.0.0.1","localhost"].indexOf(window.location.hostname) > -1) ? "SERVER" : "LOCAL";
-    this.reverseKeyMap = {};
-    for (var eKey in this.config.keyBindings) {
-        if (this.config.keyBindings.hasOwnProperty(eKey)) {
-            this.reverseKeyMap[this.config.keyBindings[eKey]] = eKey;
-        }
-    }
-},
-```
-
-#### In `notificationReceived` Function
-```js
-if (notification === "KEYPRESS" && (this.currentKeyPressMode === this.config.keyBindingsMode) && payload.KeyName in this.reverseKeyMap && payload.Sender === this.instance) {
-    if (payload.KeyName === this.config.keyBindings.NextSlide) {
-        // Go to next slide
-    }
-    else if (payload.KeyName === this.config.keyBindings.PrevSlide) {
-        // Go to previous slide
-    }
-    else if (this.reverseKeyMap[payload.KeyName].startsWith("Slide")) {
-        // Jump to a slide
-    }
-}
+    specialKeys: { extInterrupt1: { KeyName: "KEY_MENU", KeyState: "KEY_PRESSED" } }
+    extInterruptModes: ["MY_MODULES_MENU"],
 ```
