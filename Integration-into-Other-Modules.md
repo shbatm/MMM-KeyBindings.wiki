@@ -1,4 +1,4 @@
-## The MMM-KeyBindings Module must be integrated into other modules in order for it to be useful.  See information below on how to receive key press events in your module.
+The MMM-KeyBindings Module must be integrated into other modules in order for it to be useful.  See information below on how to receive key press events in your module.
 
 ### Detailed Reference
 Refer to [**`handleKeys.js`**](handleKeys.js) for source code and documentation for receiving and handling key press events in your module.
