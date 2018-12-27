@@ -45,6 +45,7 @@ if (notification === 'MODULE_DOM_CREATED') {
         });
         this.keyHandler = KeyHandler.create(this.name, this.config.keyBindings);
     }
+}
 if (this.keyHandler && this.keyHandler.validate(notification, payload)) { return; }
 ```
 
