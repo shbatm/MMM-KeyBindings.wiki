@@ -1,5 +1,9 @@
 The MMM-KeyBindings Module must be integrated into other modules in order for it to be useful.  See information below on how to receive key press events in your module.
 
+## Examples
+
+See [MMM-Carousel w/ Navigation](https://github.com/shbatm/MMM-Carousel) and [MMM-OnScreenMenu](https://github.com/shbatm/MMM-OnScreenMenu) for example implementations.
+
 ## Setup in Your Module
 
 In order for Key Bindings to work with your module, you must have the following:
@@ -41,6 +45,12 @@ if (notification === 'MODULE_DOM_CREATED') {
         KeyHandler.register(this.name, {
             validKeyPress: (kp) => {
                 this.validKeyPress(kp); // Your Key Press Function
+            },
+            onFocus: (kp) => {
+                this.hasFocus(kp); // Do something when you get focus
+            },
+            onFocusReleased: (kp) => {
+                this.lostFocus(); // Do something when focus is lost
             }
         });
         this.keyHandler = KeyHandler.create(this.name, this.config.keyBindings);
