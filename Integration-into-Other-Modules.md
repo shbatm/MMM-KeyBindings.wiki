@@ -11,7 +11,11 @@ In order for Key Bindings to work with your module, you must have the following:
 
 ```js
 keyBindings: {
-    mode: "DEFAULT",
+    enabled: true,
+    // If you want a certain key to give your module "focus" set it here:
+    takeFocus: { keyName: "Menu", keyState: "KEY_LONGPRESSED" },
+    mode: "MYMODE", // The mode, once you have focus, or "DEFAULT" to respond to all keys
+    multiInstance: true,
     map: { NextSlide: "ArrowRight", PrevSlide: "ArrowLeft" }
 }
 ```
@@ -33,7 +37,7 @@ validKeyPress: function(kp) {
 ```js
 if (notification === 'MODULE_DOM_CREATED') {
     // Register Key Handler
-    if (MM.getModules().filter(kb => kb.name === "MMM-KeyBindings").length > 0) {
+    if (this.config.keyBindings.enabled && MM.getModules().filter(kb => kb.name === "MMM-KeyBindings").length > 0) {
         KeyHandler.register(this.name, {
             validKeyPress: (kp) => {
                 this.validKeyPress(kp); // Your Key Press Function
