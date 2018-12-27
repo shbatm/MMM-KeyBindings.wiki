@@ -44,7 +44,7 @@ validKeyPress: function(kp) {
     } 
     // You can also use this.keyHandler.reverseMap[kp.KeyName] to get the action
 },
-hasFocus: function(kp) {
+hasFocus: function() {
     // Optional: Do something now that you have focus.
 },
 lostFocus: function() {
@@ -62,15 +62,9 @@ if (notification === 'MODULE_DOM_CREATED') {
         this.keyBindings = Object.assign({}, this.keyBindings, this.config.keyBindings)
         // Then, register the handler definition,
         KeyHandler.register(this.name, {
-            validKeyPress: (kp) => {
-                this.validKeyPress(kp); // Your Key Press Function
-            },
-            onFocus: (kp) => {
-                this.hasFocus(kp); // Do something when you get focus
-            },
-            onFocusReleased: (kp) => {
-                this.lostFocus(); // Do something when focus is lost
-            }
+            validKeyPress: (kp) => { this.validKeyPress(kp); }, // Your Key Press Function
+            onFocus: () => { this.hasFocus(); }, // Do something when you get focus
+            onFocusReleased: () => { this.lostFocus(); } // Do something when focus is lost
         });
         // Finally, create the handler.
         this.keyHandler = KeyHandler.create(this.name, this.config.keyBindings);
@@ -103,7 +97,10 @@ payload: {  currentMode: "DEFAULT",  // "Mode" or "Focus" to respond to
 ### Changing Focus
 A module can request focus or a "Mode" change by sending a notification to request it:
     ```js
-    this.sendNotification("KEYPRESS_MODE_CHANGED","MODE NAME");
+    this.keyHandler.focusReceived();
     ```
 
-All subsequent key presses will be sent with the new mode. Make sure to release the focus when done by sending a mode change of "DEFAULT" back.
+All subsequent key presses will be sent with the new mode. Make sure to release the focus when done by sending a mode change of "DEFAULT" back:
+    ```js
+    this.keyHandler.releaseFocus();
+    ```
