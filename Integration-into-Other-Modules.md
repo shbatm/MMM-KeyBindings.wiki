@@ -62,6 +62,7 @@ if (notification === 'MODULE_DOM_CREATED') {
         this.keyBindings = Object.assign({}, this.keyBindings, this.config.keyBindings)
         // Then, register the handler definition,
         KeyHandler.register(this.name, {
+            sendNotification: (n, p) => { this.sendNotification(n,p); }, // Reference to send notifications
             validKeyPress: (kp) => { this.validKeyPress(kp); }, // Your Key Press Function
             onFocus: () => { this.hasFocus(); }, // Do something when you get focus
             onFocusReleased: () => { this.lostFocus(); } // Do something when focus is lost
