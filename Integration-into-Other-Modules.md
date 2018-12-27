@@ -7,15 +7,24 @@ See [MMM-Carousel w/ Navigation](https://github.com/shbatm/MMM-Carousel) and [MM
 ## Setup in Your Module
 
 In order for Key Bindings to work with your module, you must have the following:
-1. A key map in your config/defaults.
+1. A key map in your modules' definition, and config/defaults.
 2. A function in your module code to do something on a valid key press.
 3. Declarations in your `notificationReceived` function.
 
-1. Typical Key Map in config/defaults
+1. Typical Key Map in your modules definition & config/defaults
 
 ```js
+// Inside Defaults:
+defaults: {
+    keyBindings: {
+        enabled: true
+    }
+},
+// Right below Defaults:
+// These are kept separate and combined later to keep the config section clean.
+// The user can overwrite just the parts they want without copying the whole thing
+// Same principle as CONFIG and DEFAULTS for a module.
 keyBindings: {
-    enabled: true,
     // If you want a certain key to give your module "focus" set it here:
     takeFocus: { keyName: "Menu", keyState: "KEY_LONGPRESSED" },
     mode: "MYMODE", // The mode, once you have focus, or "DEFAULT" to respond to all keys
@@ -24,16 +33,23 @@ keyBindings: {
 }
 ```
 
-2. Function to handle a valid key press:
+2. Functions to handle a valid key press, taking and losing focus:
 
 ```js
 validKeyPress: function(kp) {
-    if (kp.keyName === this.config.keyBindings.NextSlide) {
+    if (kp.keyName === this.keyHandler.map.NextSlide) {
         this.nextSlide();
-    } else if (kp.keyName === this.config.keyBindings.PrevSlide) {
+    } else if (kp.keyName === this.keyHandler.map.PrevSlide) {
         this.previousSlide();
     } 
+    // You can also use this.keyHandler.reverseMap[kp.KeyName] to get the action
 },
+hasFocus: function(kp) {
+    // Optional: Do something now that you have focus.
+},
+lostFocus: function() {
+    // Optional: Do something now that you lost focus.
+}
 ```
 
 3. Declarations in your `notificationReceived` function:
@@ -42,6 +58,9 @@ validKeyPress: function(kp) {
 if (notification === 'MODULE_DOM_CREATED') {
     // Register Key Handler
     if (this.config.keyBindings.enabled && MM.getModules().filter(kb => kb.name === "MMM-KeyBindings").length > 0) {
+        // First combine our configs,
+        this.keyBindings = Object.assign({}, this.keyBindings, this.config.keyBindings)
+        // Then, register the handler definition,
         KeyHandler.register(this.name, {
             validKeyPress: (kp) => {
                 this.validKeyPress(kp); // Your Key Press Function
@@ -53,9 +72,11 @@ if (notification === 'MODULE_DOM_CREATED') {
                 this.lostFocus(); // Do something when focus is lost
             }
         });
+        // Finally, create the handler.
         this.keyHandler = KeyHandler.create(this.name, this.config.keyBindings);
     }
 }
+// For all future notifications, check if it is a key press and if we should worry about it.
 if (this.keyHandler && this.keyHandler.validate(notification, payload)) { return; }
 ```
 
