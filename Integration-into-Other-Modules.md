@@ -67,7 +67,7 @@ if (notification === 'MODULE_DOM_CREATED') {
             onFocusReleased: () => { this.lostFocus(); } // Do something when focus is lost
         });
         // Finally, create the handler.
-        this.keyHandler = KeyHandler.create(this.name, this.config.keyBindings);
+        this.keyHandler = KeyHandler.create(this.name, this.keyBindings);
     }
 }
 // For all future notifications, check if it is a key press and if we should worry about it.
