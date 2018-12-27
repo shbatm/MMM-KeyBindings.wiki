@@ -96,11 +96,13 @@ payload: {  currentMode: "DEFAULT",  // "Mode" or "Focus" to respond to
 
 ### Changing Focus
 A module can request focus or a "Mode" change by sending a notification to request it:
+
     ```js
     this.keyHandler.focusReceived();
     ```
 
 All subsequent key presses will be sent with the new mode. Make sure to release the focus when done by sending a mode change of "DEFAULT" back:
+
     ```js
     this.keyHandler.releaseFocus();
     ```
