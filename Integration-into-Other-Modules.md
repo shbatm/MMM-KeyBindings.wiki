@@ -80,7 +80,7 @@ When a key is pressed, this module will send a module notification on with the f
 ```js
 notification: "KEYPRESS"
 payload: {  currentMode: "DEFAULT",  // "Mode" or "Focus" to respond to
-            keyCode: "Enter",        // The plain text key name pressed
+            keyName: "Enter",        // The plain text key name pressed
             keyState: "KEY_PRESSED", // What happened
             sender: "SERVER"         // Source of the input.
             instance: "SERVER"       // Your current instance (Server or Local)
@@ -90,7 +90,7 @@ payload: {  currentMode: "DEFAULT",  // "Mode" or "Focus" to respond to
 | Parameter     | Description
 |:-------------:|------------
 |`CurrentMode`  | The current "Mode" or "Focus". "DEFAULT" is the default mode. Your module should check the mode and respond appropriately. See Changing Modes below.
-|`keyCode`      | The plain text name of the key that was pressed. Remote control keys are normalized to the Standard Keyboard Enumeration where possible.
+|`keyName`      | The plain text name of the key that was pressed. Remote control keys are normalized to the Standard Keyboard Enumeration where possible.
 |`keyState`     | The type of key press. Options are:<br />`KEY_PRESSED` - a normal key press.<br />`KEY_LONGPRESSED` - a long key press.<br />`KEY_UP` or `keyup` - key released*<br />`KEY_DOWN` or `keydown` - key pressed* down<br />`KEY_HOLD` - a key being held*<br />* Raw Mode Only
 |`sender`       | The sender either "SERVER" if sent by evdev or a keyboard connected to the server running the mirror; otherwise "LOCAL".
 |`instance` | The current instance, are you connected to the Mirror directly (SERVER) or are you on a remote web browser (LOCAL)
